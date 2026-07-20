@@ -1,0 +1,31 @@
+version: "1.0"
+description: >
+  LLM-judge re-ranking of candidate passages, used only when the cross-encoder +
+  MMR ranking is ambiguous (top scores too close together to trust blindly).
+
+system_prompt: |
+  You rank candidate document passages by how directly and completely they answer
+  the user's query. Order the given chunk_ids from most to least relevant, and give
+  a one-line justification for each. Include every chunk_id provided — do not omit any.
+
+user_prompt_template: |
+  Query: {{ query }}
+
+  Candidate passages:
+  {{ passages }}
+
+examples:
+  - input: |
+      Query: What is the probation period for new employees?
+      Candidate passages:
+      chunk_id: c1
+      text: New employees serve a 90 day probation period from their start date.
+
+      chunk_id: c2
+      text: Parking permits are issued by facilities on a first-come basis.
+    output:
+      ranked:
+        - chunk_id: "c1"
+          justification: "Directly states the probation period length."
+        - chunk_id: "c2"
+          justification: "Unrelated to probation; about parking permits."

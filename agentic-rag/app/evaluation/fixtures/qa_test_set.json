@@ -1,0 +1,114 @@
+[
+  {
+    "id": "hr-01",
+    "category": "HR",
+    "question": "What is the annual leave entitlement for employees?",
+    "ground_truth_answer": "Employees are entitled to 20 days of annual leave per calendar year, accrued monthly.",
+    "expected_sources": [{"doc_name": "leave_policy.pdf", "page_number": 1}]
+  },
+  {
+    "id": "hr-02",
+    "category": "HR",
+    "question": "What is the probation period for new employees?",
+    "ground_truth_answer": "New employees serve a 90 day probation period from their start date.",
+    "expected_sources": [{"doc_name": "leave_policy.pdf", "page_number": 2}]
+  },
+  {
+    "id": "hr-03",
+    "category": "HR",
+    "question": "How many paid sick days are employees entitled to per year?",
+    "ground_truth_answer": "Employees receive 10 paid sick days per calendar year.",
+    "expected_sources": [{"doc_name": "sick_leave_policy.pdf", "page_number": 1}]
+  },
+  {
+    "id": "hr-04",
+    "category": "HR",
+    "question": "What notice period is required to resign?",
+    "ground_truth_answer": "Employees must provide at least 30 days written notice before resigning.",
+    "expected_sources": [{"doc_name": "hr_policy.pdf", "page_number": 3}]
+  },
+  {
+    "id": "compliance-01",
+    "category": "Compliance",
+    "question": "How should an employee report a compliance violation?",
+    "ground_truth_answer": "Employees who witness a compliance violation must report it to the Ethics Hotline or their compliance officer within five business days.",
+    "expected_sources": [{"doc_name": "whistleblower_policy.pdf", "page_number": 1}]
+  },
+  {
+    "id": "compliance-02",
+    "category": "Compliance",
+    "question": "Does the company retaliate against employees who report violations in good faith?",
+    "ground_truth_answer": "No, the company prohibits retaliation against any employee who reports a violation in good faith.",
+    "expected_sources": [{"doc_name": "whistleblower_policy.pdf", "page_number": 2}]
+  },
+  {
+    "id": "compliance-03",
+    "category": "Compliance",
+    "question": "What is the company's policy on accepting gifts from vendors?",
+    "ground_truth_answer": "Employees may not accept gifts from vendors valued over $50 without disclosing it to compliance.",
+    "expected_sources": [{"doc_name": "gifts_policy.pdf", "page_number": 1}]
+  },
+  {
+    "id": "compliance-04",
+    "category": "Compliance",
+    "question": "How often is compliance training required?",
+    "ground_truth_answer": "All employees must complete compliance training annually.",
+    "expected_sources": [{"doc_name": "compliance_training_policy.pdf", "page_number": 1}]
+  },
+  {
+    "id": "travel-01",
+    "category": "Travel",
+    "question": "Do I need pre-approval for international travel?",
+    "ground_truth_answer": "Yes, all international travel requires pre-approval from the employee's manager and the finance department at least two weeks in advance.",
+    "expected_sources": [{"doc_name": "travel_policy.pdf", "page_number": 1}]
+  },
+  {
+    "id": "travel-02",
+    "category": "Travel",
+    "question": "How long do I have to submit travel expenses after a trip?",
+    "ground_truth_answer": "Travel expenses must be submitted within fourteen days of return using the standard expense report template.",
+    "expected_sources": [{"doc_name": "travel_policy.pdf", "page_number": 2}]
+  },
+  {
+    "id": "travel-03",
+    "category": "Travel",
+    "question": "What class of airfare is approved for long-haul flights?",
+    "ground_truth_answer": "Economy class is standard; premium economy is approved for flights over 8 hours with manager sign-off.",
+    "expected_sources": [{"doc_name": "travel_policy.pdf", "page_number": 3}]
+  },
+  {
+    "id": "travel-04",
+    "category": "Travel",
+    "question": "Can I combine personal travel days with a business trip?",
+    "ground_truth_answer": "Employees may extend a business trip for personal travel with manager approval, at their own expense.",
+    "expected_sources": [{"doc_name": "travel_policy.pdf", "page_number": 4}]
+  },
+  {
+    "id": "healthcare-01",
+    "category": "Healthcare",
+    "question": "What health insurance plans are offered to employees?",
+    "ground_truth_answer": "The company offers a PPO plan and an HDHP (high-deductible health plan) option.",
+    "expected_sources": [{"doc_name": "healthcare_policy.pdf", "page_number": 1}]
+  },
+  {
+    "id": "healthcare-02",
+    "category": "Healthcare",
+    "question": "When does health insurance coverage begin for new hires?",
+    "ground_truth_answer": "Coverage begins on the first day of the month following 30 days of employment.",
+    "expected_sources": [{"doc_name": "healthcare_policy.pdf", "page_number": 1}]
+  },
+  {
+    "id": "healthcare-03",
+    "category": "Healthcare",
+    "question": "Does the company offer mental health benefits?",
+    "ground_truth_answer": "Yes, employees have access to an Employee Assistance Program offering free confidential counseling sessions.",
+    "expected_sources": [{"doc_name": "healthcare_policy.pdf", "page_number": 2}]
+  },
+  {
+    "id": "healthcare-04",
+    "category": "Healthcare",
+    "question": "Is dental and vision coverage included in the health plan?",
+    "ground_truth_answer": "Dental and vision coverage are offered as optional add-ons to the base health plan.",
+    "expected_sources": [{"doc_name": "healthcare_policy.pdf", "page_number": 2}]
+  }
+]

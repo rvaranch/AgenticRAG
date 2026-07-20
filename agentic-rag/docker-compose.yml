@@ -1,0 +1,60 @@
+version: "3.9"
+
+# Full local stack: the FastAPI app, Redis (session store), and a self-hosted
+# Langfuse (Postgres + server) for tracing.
+#
+# No standalone Chroma service: app/retrieval/vector_store.py uses Chroma's
+# embedded PersistentClient (writes straight to disk), not the Chroma HTTP
+# server, so a separate chroma container would be redundant. Its data lives
+# under ./data/vector_store, which is bind-mounted into the app container
+# below so it persists across restarts.
+services:
+  app:
+    build: .
+    depends_on:
+      - redis
+      - langfuse
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Override the localhost defaults in .env with in-network service names.
+      - REDIS_URL=redis://redis:6379/0
+      - USE_REDIS_SESSION_STORE=true
+      - LANGFUSE_HOST=http://langfuse:3000
+    volumes:
+      - ./data:/app/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  langfuse-db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=langfuse
+      - POSTGRES_PASSWORD=langfuse
+      - POSTGRES_DB=langfuse
+    volumes:
+      - langfuse_db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+  langfuse:
+    image: langfuse/langfuse:2
+    depends_on:
+      - langfuse-db
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://langfuse:langfuse@langfuse-db:5432/langfuse
+      # Replace these two with your own random secrets before running for real.
+      - NEXTAUTH_SECRET=changeme-nextauth-secret
+      - SALT=changeme-salt
+      - NEXTAUTH_URL=http://localhost:3000
+      - TELEMETRY_ENABLED=false
+
+volumes:
+  langfuse_db_data:

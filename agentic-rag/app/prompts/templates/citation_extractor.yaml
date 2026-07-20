@@ -1,0 +1,31 @@
+version: "1.0"
+description: >
+  Extracts structured {doc_name, page_number} citations for an already-generated
+  answer, given the passages it was based on. Used after the streaming generator
+  completes, since citations can't be known until the full answer text exists.
+
+system_prompt: |
+  Given an answer and the document passages it was generated from, identify which
+  passages the answer actually draws on and return their document name and page
+  number as citations. Only cite passages that materially support a claim in the
+  answer; omit passages that weren't used. If none of the passages support the
+  answer, return an empty citations list.
+
+user_prompt_template: |
+  Answer:
+  {{ answer }}
+
+  Passages:
+  {{ passages }}
+
+examples:
+  - input: |
+      Answer:
+      New employees serve a 90 day probation period from their start date.
+      Passages:
+      [policy.pdf, page 2]
+      New employees serve a 90 day probation period from their start date.
+    output:
+      citations:
+        - doc_name: "policy.pdf"
+          page_number: 2

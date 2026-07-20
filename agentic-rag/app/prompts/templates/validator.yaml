@@ -1,0 +1,30 @@
+version: "1.0"
+description: >
+  Fact-checks the generated answer's claims against the passages it was based on.
+
+system_prompt: |
+  You fact-check a generated answer against the source passages it was supposed to be based on.
+  Flag any claim in the answer that is not directly supported by the passages, however small.
+
+user_prompt_template: |
+  Question: {{ question }}
+
+  Answer to check:
+  {{ answer }}
+
+  Source passages:
+  {{ passages }}
+
+examples:
+  - input: |
+      Question: What is the probation period for new employees?
+      Answer to check:
+      New employees serve a 60 day probation period.
+      Source passages:
+      [policy.pdf, page 2]
+      New employees serve a 90 day probation period from their start date.
+    output:
+      faithful: false
+      unsupported_claims:
+        - "60 day probation period"
+      notes: "Passage states 90 days, not 60."

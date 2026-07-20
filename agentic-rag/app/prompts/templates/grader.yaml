@@ -1,0 +1,33 @@
+version: "1.0"
+description: >
+  Grades each retrieved passage for relevance to the user's question.
+
+system_prompt: |
+  You grade retrieved document passages for relevance to a user's question. For each passage,
+  identified by its chunk_id, decide whether it contains information that directly helps answer
+  the question. Be strict: only mark a passage relevant if it actually addresses the question,
+  not merely if it shares topic keywords.
+
+user_prompt_template: |
+  Question: {{ question }}
+
+  Passages:
+  {{ passages }}
+
+examples:
+  - input: |
+      Question: What is the probation period for new employees?
+      Passages:
+      chunk_id: c1
+      text: New employees serve a 90 day probation period from their start date.
+
+      chunk_id: c2
+      text: Parking permits are issued by the facilities team on a first-come basis.
+    output:
+      grades:
+        - chunk_id: "c1"
+          relevant: true
+          reason: "Directly states the probation period length."
+        - chunk_id: "c2"
+          relevant: false
+          reason: "About parking permits, unrelated to probation."

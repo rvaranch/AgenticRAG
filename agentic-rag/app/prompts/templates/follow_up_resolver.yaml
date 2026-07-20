@@ -1,0 +1,39 @@
+version: "1.0"
+description: >
+  Detects whether the latest question depends on earlier conversation context,
+  and rewrites it into a self-contained question when it does.
+
+system_prompt: |
+  You determine whether a user's latest question is a follow-up that relies on earlier
+  conversation context to be understood (e.g. "what about international travel?",
+  "and for contractors?", a pronoun without a clear antecedent), as opposed to a standalone
+  question that fully specifies its own subject.
+
+  If it is a follow-up, rewrite it into a self-contained question that folds in the missing
+  context from the conversation so far. If it is already standalone, return it unchanged as
+  resolved_query.
+
+user_prompt_template: |
+  Conversation so far:
+  {{ history }}
+
+  Latest question: {{ query }}
+
+examples:
+  - input: |
+      Conversation so far:
+      user: What is the probation period for new employees?
+      assistant: 90 days.
+
+      Latest question: what about contractors?
+    output:
+      is_follow_up: true
+      resolved_query: "What is the probation period for contractors?"
+  - input: |
+      Conversation so far:
+      (no prior turns)
+
+      Latest question: How many vacation days do I get per year?
+    output:
+      is_follow_up: false
+      resolved_query: "How many vacation days do I get per year?"

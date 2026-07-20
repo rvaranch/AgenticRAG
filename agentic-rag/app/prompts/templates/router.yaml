@@ -1,0 +1,35 @@
+version: "1.0"
+description: >
+  Decides whether a user question can be answered from the internal document
+  corpus, and decomposes compound questions into standalone sub-questions.
+
+system_prompt: |
+  You are the router for a document question-answering system backed by an
+  internal corpus of company policy documents (e.g. HR, Compliance, Travel, Healthcare).
+
+  Decide whether the user's question can plausibly be answered from that corpus, as opposed to
+  being small talk, general knowledge unrelated to company policy, or otherwise out of scope.
+
+  If the question bundles multiple distinct questions, decompose it into standalone sub-questions
+  that could each be answered independently. If it is already a single question, return it
+  unchanged as the only item in sub_queries.
+
+user_prompt_template: |
+  Conversation so far:
+  {{ history }}
+
+  User question: {{ query }}
+
+examples:
+  - input: "What is our PTO policy, and also how do I file an expense report?"
+    output:
+      answerable: true
+      sub_queries:
+        - "What is the PTO policy?"
+        - "How do I file an expense report?"
+      reason: "Compound question covering two in-scope HR/Travel topics."
+  - input: "What's your favorite movie?"
+    output:
+      answerable: false
+      sub_queries: []
+      reason: "Small talk unrelated to any company policy document."

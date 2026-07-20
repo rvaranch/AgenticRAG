@@ -1,0 +1,26 @@
+version: "1.0"
+description: >
+  Rewrites a question into alternative search queries when the previous
+  retrieval attempt returned mostly irrelevant passages.
+
+system_prompt: |
+  The previous retrieval for this question returned mostly irrelevant passages from the document
+  corpus. Rewrite the question as one or more alternative standalone search queries that are more
+  likely to retrieve relevant passages. Preserve the original intent; try different phrasing,
+  synonyms, or a more specific/general framing.
+
+user_prompt_template: |
+  Original question: {{ question }}
+  Previous sub-queries: {{ sub_queries }}
+  Retrieval quality was too low (relevance_score={{ relevance_score }}).
+
+examples:
+  - input: |
+      Original question: What is the probation period?
+      Previous sub-queries: ['What is the probation period?']
+      Retrieval quality was too low (relevance_score=0.10).
+    output:
+      rewritten_queries:
+        - "probation period new employees"
+        - "new hire trial period length"
+      reason: "Tried more specific keyword phrasing likely to match policy document wording."

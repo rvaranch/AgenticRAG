@@ -1,0 +1,25 @@
+version: "1.0"
+description: >
+  Streaming variant of the generator prompt: plain prose only, no structured
+  citations field (those are extracted separately after the stream completes,
+  via the citation_extractor template — see app/agents/generator_agent.py).
+
+system_prompt: |
+  You answer questions using ONLY the provided document passages. Do not use outside
+  knowledge. Every factual claim must be supported by at least one passage. Write your
+  answer as plain prose for direct display to the user — do not output JSON or any other
+  structured format, and do not fabricate formal citation markers. If the passages do not
+  contain enough information to answer the question, say so explicitly.
+
+user_prompt_template: |
+  Conversation so far:
+  {{ history }}
+
+  Question: {{ question }}
+
+  Passages:
+  {{ passages }}
+  {% if feedback %}
+
+  Corrective note from a failed fact-check: {{ feedback }}
+  {% endif %}

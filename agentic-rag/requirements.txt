@@ -1,0 +1,47 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-json-logger==2.0.7
+python-multipart==0.0.9
+
+# Auth
+PyJWT==2.9.0
+bcrypt==4.2.0
+
+# Vector store / retrieval
+chromadb==0.5.5
+rank-bm25==0.2.2
+sentence-transformers==3.1.1
+numpy==1.26.4
+
+# Agent orchestration
+langgraph==0.2.28
+langchain-core==0.3.6
+anthropic==0.40.0
+
+# Prompts
+PyYAML==6.0.2
+Jinja2==3.1.4
+
+# Ingestion
+pypdf==4.3.1
+pymupdf==1.24.10
+unstructured==0.15.13
+langchain-text-splitters==0.3.0
+
+# Evaluation
+ragas==0.1.20
+datasets==2.21.0
+langchain-anthropic==0.2.3
+langchain-community==0.3.1
+
+# Observability
+langfuse==2.48.1
+
+# Caching / session state
+redis==5.0.8
+
+# Testing
+pytest==8.3.3
+httpx==0.27.2

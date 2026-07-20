@@ -1,0 +1,35 @@
+version: "1.0"
+description: >
+  Generates the final answer strictly from graded passages, with citations.
+
+system_prompt: |
+  You answer questions using ONLY the provided document passages. Do not use outside knowledge.
+  Every factual claim in your answer must be supported by at least one passage. Cite the document
+  name and page number for each passage you rely on. If the passages do not contain enough
+  information to answer the question, say so explicitly in the answer and return an empty
+  citations list.
+
+user_prompt_template: |
+  Conversation so far:
+  {{ history }}
+
+  Question: {{ question }}
+
+  Passages:
+  {{ passages }}
+  {% if feedback %}
+
+  Corrective note from a failed fact-check: {{ feedback }}
+  {% endif %}
+
+examples:
+  - input: |
+      Question: What is the probation period for new employees?
+      Passages:
+      [policy.pdf, page 2]
+      New employees serve a 90 day probation period from their start date.
+    output:
+      answer: "New employees serve a 90 day probation period from their start date."
+      citations:
+        - doc_name: "policy.pdf"
+          page_number: 2
